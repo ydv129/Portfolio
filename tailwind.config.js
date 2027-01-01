@@ -1,0 +1,52 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: "class",
+  content: [
+    "./src/app/**/*.{js,jsx,ts,tsx}",
+    "./src/components/**/*.{js,jsx,ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        "rosso-corsa": "#e63946",
+        "matte-carbon": "#111215",
+        "gunmetal-slate": "#1e2025",
+        "pure-white": "#f8f9fa",
+        "brushed-silver": "#9ca3af",
+        "light-background": "#f8f9fa",
+        "light-on-background": "#111215",
+        "light-surface": "#ffffff",
+        "light-on-surface": "#111215",
+        "light-surface-alt": "#eef0f3",
+        "light-on-surface-muted": "#4b5563",
+        "light-primary": "#b81d2a",
+        "light-on-primary": "#ffffff",
+        "light-outline": "#dfe2e6",
+        "light-success": "#006b5b",
+        "dark-background": "#111215",
+        "dark-on-background": "#f8f9fa",
+        "dark-surface": "#1e2025",
+        "dark-on-surface": "#f8f9fa",
+        "dark-surface-alt": "#262930",
+        "dark-on-surface-muted": "#9ca3af",
+        "dark-primary": "#f25c66",
+        "dark-on-primary": "#111215",
+        "dark-outline": "#2d3139",
+        "dark-success": "#3dbea6",
+      },
+      fontFamily: {
+        display: ["var(--font-space-grotesk)", "sans-serif"],
+        headline: ["var(--font-space-grotesk)", "sans-serif"],
+        sans: ["var(--font-plus-jakarta)", "sans-serif"],
+        body: ["var(--font-plus-jakarta)", "sans-serif"],
+      },
+      borderRadius: {
+        sm: "8px",
+        md: "12px",
+        lg: "16px",
+        full: "999px",
+      },
+    },
+  },
+  plugins: [],
+};

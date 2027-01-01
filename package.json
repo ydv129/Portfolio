@@ -1,0 +1,29 @@
+{
+  "name": "neeraj-yadav-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "deploy": "npm run build && npx wrangler deploy",
+    "check": "npm run build"
+  },
+  "dependencies": {
+    "framer-motion": "^12.9.4",
+    "gsap": "^3.15.1",
+    "next": "^15.5.31",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-particles": "^2.12.2",
+    "tsparticles": "^2.12.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.19"
+  }
+}
