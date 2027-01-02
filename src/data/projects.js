@@ -23,13 +23,12 @@ export const webProjects = [
     language: "TypeScript",
     motif: "web",
     description:
-      "Responsive TypeScript web platform built and deployed live on Vercel.",
+      "Responsive TypeScript web platform engineered with React and Next.js.",
     body: [
       "Avishkar is a modern TypeScript web application engineered for fast navigation and responsive presentation.",
-      "Deployed live on Vercel with clean modular frontend architecture.",
+      "Built with clean modular frontend architecture.",
     ],
     technologies: ["TypeScript", "React", "Next.js"],
-    demoUrl: "https://avishkar-two.vercel.app",
     repoUrl: "https://github.com/ydv129/Avishkar",
     linkUrl: "https://github.com/ydv129/Avishkar",
     techIconUrls: techIcons("typescript", "react", "nextjs"),
