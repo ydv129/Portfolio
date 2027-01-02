@@ -4,28 +4,28 @@ import React, { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { MaterialIcon } from "../atoms/MaterialIcon";
-import { PROFILE_NAME, PROFILE_ROLE } from "@/constants/profile";
+import { PROFILE_NAME } from "@/constants/profile";
 import { DarkModeToggle } from "./DarkModeToggle";
 
 const HOME_NAV_ITEMS = [
-  { label: "Home", id: "inicio", icon: "home" },
-  { label: "About", id: "sobre-mi", icon: "person" },
-  { label: "Services", id: "servicios", icon: "tune" },
+  { label: "Profile", id: "sobre-mi", icon: "person" },
+  { label: "Stack", id: "stack", icon: "layers" },
   { label: "Work", id: "proyectos", icon: "work" },
+  { label: "Contact", id: "contactos", icon: "chat" },
 ];
 
 const PAGE_NAV_ITEMS = [
-  { label: "Home", path: "/", icon: "home" },
-  { label: "About", path: "/about", icon: "person" },
-  { label: "Services", path: "/service", icon: "tune" },
+  { label: "Profile", path: "/about", icon: "person" },
+  { label: "Stack", path: "/#stack", icon: "layers" },
   { label: "Work", path: "/project", icon: "work" },
+  { label: "Contact", path: "/#contactos", icon: "chat" },
 ];
 
 const scrollToHomeSection = (id) => {
   const section = document.querySelector(`section#${id}`);
   if (!section) return;
   const y = section.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top: y - 80, behavior: "smooth" });
+  window.scrollTo({ top: y - 72, behavior: "smooth" });
 };
 
 export const Navbar = React.memo(({ mode = "home" }) => {
@@ -103,42 +103,37 @@ export const Navbar = React.memo(({ mode = "home" }) => {
   return (
     <header className="sticky top-0 z-50 w-full">
       <motion.div
-        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-rosso-corsa"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-[#FF5A4E]"
         style={{ scaleX }}
       />
       <nav
         aria-label="Primary navigation"
-        className={`glass-nav-shell w-full border-b px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+        className={`w-full border-b px-[20px] transition-colors duration-200 md:px-[32px] ${
           isScrolled
-            ? "border-light-outline bg-light-surface/90 backdrop-blur-2xl dark:border-dark-outline dark:bg-dark-surface/85"
-            : "border-light-outline/60 bg-light-surface/75 backdrop-blur-2xl dark:border-white/10 dark:bg-dark-surface/65"
+            ? "border-light-outline bg-[#FAFAF8]/85 backdrop-blur-md dark:border-dark-outline dark:bg-[#070708]/85"
+            : "border-light-outline/50 bg-[#FAFAF8]/70 backdrop-blur-md dark:border-white/10 dark:bg-[#070708]/70"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 md:h-[72px]">
           <button
             type="button"
             onClick={goHome}
             aria-label="Go to home"
-            className="group flex items-center gap-2.5 text-left"
+            className="group flex min-h-[44px] items-center gap-3 text-left focus-visible:ring-2 focus-visible:ring-[#FF5A4E] focus-visible:ring-offset-2"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-light-outline/60 bg-light-surface-alt/80 transition-all duration-200 group-hover:rotate-12 group-hover:scale-105 group-hover:border-rosso-corsa dark:border-white/10 dark:bg-dark-background/70">
+            <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-light-outline/70 bg-light-surface transition-all duration-200 group-hover:rotate-12 group-hover:scale-105 group-hover:border-[#FF5A4E] dark:border-white/15 dark:bg-dark-surface">
               <img
                 src="/favicon.ico"
                 alt="Neeraj Yadav logo"
                 className="h-6 w-6 object-contain"
               />
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-sm font-bold tracking-tight">
-                {PROFILE_NAME}
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-light-primary dark:text-dark-primary">
-                {PROFILE_ROLE}
-              </span>
+            <span className="font-display text-sm font-bold tracking-tight text-[var(--name-color)]">
+              {PROFILE_NAME}
             </span>
           </button>
 
-          <div className="hidden items-center gap-1 rounded-md border border-light-outline bg-light-surface-alt/70 p-1 dark:border-dark-outline dark:bg-dark-surface-alt/70 lg:flex">
+          <div className="hidden items-center gap-8 lg:flex">
             {navItems.map((item) => {
               const key = mode === "home" ? item.id : item.path;
               const isActive =
@@ -148,53 +143,40 @@ export const Navbar = React.memo(({ mode = "home" }) => {
                     ? pathname === "/"
                     : pathname?.startsWith(item.path);
               return (
-                <motion.button
+                <button
                   type="button"
                   key={key}
                   onClick={() => onSelectItem(item)}
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.96 }}
-                  className={`relative rounded-sm px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`relative py-2 text-sm font-medium tracking-wide transition-colors focus-visible:ring-2 focus-visible:ring-[#FF5A4E] focus-visible:ring-offset-2 ${
                     isActive
-                      ? "text-light-on-surface dark:text-dark-on-surface"
-                      : "text-muted-theme hover:text-light-on-background dark:hover:text-dark-on-background"
+                      ? "text-[var(--name-color)]"
+                      : "text-muted-theme hover:text-[var(--name-color)]"
                   }`}
                 >
+                  <span>{item.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="navbar-active-pill"
+                      layoutId="navbar-active-underline"
                       transition={{
                         type: "spring",
-                        stiffness: 340,
-                        damping: 26,
+                        stiffness: 360,
+                        damping: 30,
                       }}
-                      className="absolute inset-0 rounded-sm border border-light-primary/60 bg-light-surface shadow-sm dark:border-rosso-corsa/70 dark:bg-dark-background"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#FF5A4E]"
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <MaterialIcon
-                      name={item.icon}
-                      size={14}
-                      className={
-                        isActive
-                          ? "text-light-primary dark:text-dark-primary"
-                          : "opacity-70"
-                      }
-                    />
-                    <span>{item.label}</span>
-                  </span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <motion.button
+          <div className="flex items-center gap-3">
+            <DarkModeToggle />
+
+            <button
               type="button"
               onClick={goContact}
-              whileHover={{ y: -1, scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-              className="group hidden min-h-[40px] items-center gap-1.5 rounded-md bg-light-primary px-4 text-xs font-bold text-light-on-primary transition hover:opacity-95 dark:bg-dark-primary dark:text-dark-on-primary sm:inline-flex"
+              className="group hidden h-[44px] items-center gap-1.5 rounded-full bg-[#FF5A4E] px-[20px] text-xs font-bold text-white transition hover:opacity-95 focus-visible:ring-2 focus-visible:ring-[#FF5A4E] focus-visible:ring-offset-2 sm:inline-flex"
             >
               <span>Connect</span>
               <MaterialIcon
@@ -202,16 +184,14 @@ export const Navbar = React.memo(({ mode = "home" }) => {
                 size={15}
                 className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
-            </motion.button>
-
-            <DarkModeToggle />
+            </button>
 
             <button
               type="button"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-light-outline bg-light-surface text-light-on-surface dark:border-dark-outline dark:bg-dark-surface dark:text-dark-on-surface lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline bg-light-surface text-light-on-surface focus-visible:ring-2 focus-visible:ring-[#FF5A4E] focus-visible:ring-offset-2 dark:border-white/15 dark:bg-dark-surface dark:text-dark-on-surface lg:hidden"
             >
               <MaterialIcon name={isMenuOpen ? "close" : "menu"} size={20} />
             </button>
@@ -242,7 +222,7 @@ export const Navbar = React.memo(({ mode = "home" }) => {
                     onClick={() => onSelectItem(item)}
                     className={`flex min-h-[44px] items-center gap-3 rounded-md px-4 text-sm font-semibold ${
                       isActive
-                        ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"
+                        ? "bg-[#FF5A4E] text-white"
                         : "hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt"
                     }`}
                   >
@@ -254,10 +234,10 @@ export const Navbar = React.memo(({ mode = "home" }) => {
               <button
                 type="button"
                 onClick={goContact}
-                className="mt-1 flex min-h-[44px] items-center gap-3 rounded-md bg-rosso-corsa/15 px-4 text-sm font-bold text-light-primary dark:text-dark-primary"
+                className="mt-1 flex min-h-[44px] items-center gap-3 rounded-md bg-[#FF5A4E]/15 px-4 text-sm font-bold text-[#FF5A4E]"
               >
                 <MaterialIcon name="chat" size={18} />
-                <span>Direct Contact</span>
+                <span>Connect</span>
               </button>
             </div>
           </motion.div>

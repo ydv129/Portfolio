@@ -3,29 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f8f9fa;
+  --bg: #FAFAF8;
   --surface: #ffffff;
   --surface-alt: #eef0f3;
-  --text: #111215;
+  --text: #111113;
+  --name-color: #111113;
   --text-muted: #4b5563;
   --border: #dfe2e6;
-  --accent: #b81d2a;
-  --accent-rgb: 184, 29, 42;
-  --accent-fill: #e63946;
+  --accent: #FF5A4E;
+  --accent-rgb: 255, 90, 78;
+  --accent-fill: #FF5A4E;
   --success: #006b5b;
 }
 
 body.dark,
 html.dark {
-  --bg: #111215;
+  --bg: #070708;
   --surface: #1e2025;
   --surface-alt: #262930;
-  --text: #f8f9fa;
+  --text: #F5F5F4;
+  --name-color: #F5F5F4;
   --text-muted: #9ca3af;
   --border: #2d3139;
-  --accent: #f25c66;
-  --accent-rgb: 230, 57, 70;
-  --accent-fill: #e63946;
+  --accent: #FF5A4E;
+  --accent-rgb: 255, 90, 78;
+  --accent-fill: #FF5A4E;
   --success: #3dbea6;
 }
 
@@ -69,6 +71,24 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  opacity: 0.25;
+}
+
+@media (min-width: 768px) {
+  .particles-css {
+    opacity: 0.4;
+  }
+}
+
+#darkMode {
+  border-radius: 9999px;
+}
+
+@media (min-width: 768px) {
+  #darkMode {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .particles-2-css {
@@ -180,6 +200,18 @@ html.dark .glass-nav-shell {
   50% {
     transform: scale(1.04);
   }
+}
+
+@keyframes favicon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.favicon-rotating {
+  animation: favicon-spin 24s linear infinite;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .trace-pulse {
@@ -324,6 +356,10 @@ html.dark .glass-nav-shell {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .favicon-rotating {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
