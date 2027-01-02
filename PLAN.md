@@ -25,7 +25,10 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | `Avishkar` `demoUrl` (`https://avishkar-two.vercel.app`) returns HTTP `404` | `src/data/projects.js#L26-L34`, live curl `404` | Remove `demoUrl` field completely from `avishkar`, remove `"deployed live on Vercel"` claims from `description`/`body`, and keep GitHub link `https://github.com/ydv129/Avishkar` only | `src/data/projects.js`, `PLAN.md`, `STATUS.md` | Low | Confirm `ProjectCard`/`ProjectModal` hide demo button when `demoUrl` is absent; grep repo for stale Vercel URLs; run `npm run build` | `git checkout -- src/data/projects.js` |
 
-### Batch 1B — Enquiry Form Fix *(Option Decision Pending)*
+### Batch 1B — Enquiry Form Fix *(Approved: Option C — Formspree)*
+
+- **Selected Option**: **Option C — Formspree** (`https://formspree.io/f/myejakqk`).
+- **Post-deploy action**: Configure Formspree domain restriction (`neeraj.inovates.workers.dev`) after live deploy.
 
 #### Enquiry Form Delivery Options (`ContactSection.jsx`)
 

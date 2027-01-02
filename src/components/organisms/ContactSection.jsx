@@ -8,6 +8,8 @@ import { MaterialIcon } from "../atoms/MaterialIcon";
 import { PROFILE_URL } from "@/constants/profile";
 import { handleSpotlightMove } from "@/utils/spotlight";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/myejakqk";
+
 const ENQUIRY_TYPES = [
   "Design Sprint",
   "Product Build",
@@ -50,7 +52,7 @@ export const ContactSection = React.memo(() => {
     name: "",
     email: "",
     message: "",
-    website: "",
+    _gotcha: "",
   });
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
@@ -124,7 +126,7 @@ export const ContactSection = React.memo(() => {
         [name]: validateField(name, nextValue),
       }));
     }
-    if (status === "submitted") {
+    if (status === "success" || status === "error") {
       setStatus("idle");
     }
   };
@@ -135,9 +137,10 @@ export const ContactSection = React.memo(() => {
     setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (formData.website) return;
+    if (status === "submitting") return;
+    if (formData._gotcha) return;
     if (Date.now() - formLoadedAt.current < 3000) return;
 
     const nextErrors = {
@@ -161,7 +164,46 @@ export const ContactSection = React.memo(() => {
       return;
     }
 
-    setStatus("submitted");
+    setStatus("submitting");
+
+    const cleanEmail = formData.email.trim().toLowerCase();
+    const payload = new FormData();
+    payload.append("scope", enquiryType);
+    payload.append("name", formData.name.trim());
+    payload.append("email", cleanEmail);
+    payload.append("message", formData.message.trim());
+    payload.append("_replyto", cleanEmail);
+    payload.append("_subject", `Portfolio enquiry: ${enquiryType}`);
+    payload.append("_gotcha", formData._gotcha);
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: payload,
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+        _gotcha: "",
+      });
+      setTouched({});
+      setErrors({});
+      setDomainHint("");
+      formLoadedAt.current = Date.now();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const messageLen = formData.message.trim().length;
@@ -205,16 +247,16 @@ export const ContactSection = React.memo(() => {
                 Start a Conversation
               </h2>
               <p className="text-muted-theme mt-2 text-sm sm:text-base">
-                Select a scope and share your brief. Your email draft opens
-                automatically without exposing personal contact details.
+                Select a scope and share your brief. Your enquiry is sent
+                directly without exposing personal contact details.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <input
                 type="text"
-                name="website"
-                value={formData.website}
+                name="_gotcha"
+                value={formData._gotcha}
                 onChange={handleChange}
                 tabIndex={-1}
                 autoComplete="off"
@@ -377,10 +419,13 @@ export const ContactSection = React.memo(() => {
                   type="submit"
                   variant="primary"
                   size="lg"
-                  className="w-full rounded-full sm:flex-1"
+                  disabled={status === "submitting"}
+                  className="w-full rounded-full disabled:cursor-not-allowed disabled:opacity-60 sm:flex-1"
                 >
                   <MaterialIcon name="send" size={17} />
-                  <span>Send Enquiry</span>
+                  <span>
+                    {status === "submitting" ? "Sending..." : "Send Enquiry"}
+                  </span>
                 </Button>
 
                 <Button
@@ -395,20 +440,31 @@ export const ContactSection = React.memo(() => {
                 </Button>
               </div>
 
-              {status === "submitted" && (
-                <div className="flex items-center gap-2 rounded-md border border-light-success/40 bg-light-success/10 px-4 py-3 text-xs font-semibold text-light-success dark:border-dark-success/40 dark:bg-dark-success/10 dark:text-dark-success">
-                  <MaterialIcon name="check_circle" size={17} className="shrink-0" />
-                  <span>
-                    Enquiry validated for {enquiryType}. Mailing service hook
-                    can be connected here.
-                  </span>
-                </div>
-              )}
+              <div aria-live="polite">
+                {status === "success" && (
+                  <div className="flex items-center gap-2 rounded-md border border-light-success/40 bg-light-success/10 px-4 py-3 text-xs font-semibold text-light-success dark:border-dark-success/40 dark:bg-dark-success/10 dark:text-dark-success">
+                    <MaterialIcon
+                      name="check_circle"
+                      size={17}
+                      className="shrink-0"
+                    />
+                    <span>Enquiry sent. I will reply to your email.</span>
+                  </div>
+                )}
+                {status === "error" && (
+                  <div className="flex items-center gap-2 rounded-md border border-rosso-corsa/40 bg-rosso-corsa/10 px-4 py-3 text-xs font-semibold text-light-primary dark:text-dark-primary">
+                    <MaterialIcon name="error" size={17} className="shrink-0" />
+                    <span>
+                      Could not send. Check your connection and try again.
+                    </span>
+                  </div>
+                )}
+              </div>
 
               <p className="text-muted-theme flex items-center justify-center gap-1.5 text-center text-[11px]">
                 <MaterialIcon name="shield" size={14} />
                 <span>
-                  Used only to reply to your enquiry. Protected against spam.
+                  Used only to reply to your enquiry. Spam checks are enabled.
                 </span>
               </p>
             </form>
