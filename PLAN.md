@@ -65,12 +65,12 @@
 
 ---
 
-## Batch 3 — P1 Accessibility Fixes
+## Batch 3 — P1 Accessibility Fixes *(Implemented)*
 
 | Issue | Evidence | Exact change | Allowed files | Risk | Test method | Rollback |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ProjectCard` is a non-focusable clickable `<motion.article>` | `src/components/molecules/ProjectCard.jsx#L18-L25` | Add `role="button"`, `tabIndex={0}`, `aria-label={`Inspect ${title} project details`}`, `onKeyDown` handler (`Enter` or `Space` with `e.preventDefault()` triggers `onInspect`), and visible `focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2` | `src/components/molecules/ProjectCard.jsx` | Low | Keyboard Tab to card, verify visible focus ring, press `Enter` and `Space` to open modal | `git checkout -- src/components/molecules/ProjectCard.jsx` |
-| `ProjectModal` lacks focus trap, initial focus, focus restoration, and `aria-label` | `src/components/organisms/ProjectModal.jsx#L6-L50` | Add `aria-label="Project details"`, store `document.activeElement` before open and restore focus on close, move focus to close button on open, and trap `Tab` / `Shift+Tab` within modal focusable elements while keeping `Escape` close | `src/components/organisms/ProjectModal.jsx` | Low | Open modal via keyboard, Tab/Shift+Tab cycles inside modal, press `Escape`, verify focus returns to triggering `ProjectCard` | `git checkout -- src/components/organisms/ProjectModal.jsx` |
+| `ProjectCard` is a non-focusable clickable `<motion.article>` | `src/components/molecules/ProjectCard.jsx#L18-L55` | Replace `onClick` on `<motion.article>` with a native `<button type="button">` on `"Learn More"` (`after:absolute after:inset-0` full-card hit area, `aria-haspopup="dialog"`, `aria-label="Open details for [title]"`, visible `focus-visible:ring-2` without removing outline) | `src/components/molecules/ProjectCard.jsx` | Low | Keyboard Tab to card action, verify focus ring, press `Enter` and `Space` to open modal | `git checkout -- src/components/molecules/ProjectCard.jsx` |
+| `ProjectModal` lacks focus trap, initial focus, focus restoration, scroll lock, and `aria-labelledby` | `src/components/organisms/ProjectModal.jsx#L6-L50` | Add `aria-labelledby` linked to modal `h2` (`project-modal-title`), focus close button (`aria-label="Close project details"`) on open, trap `Tab`/`Shift+Tab`, keep `Escape` + backdrop close, restore trigger focus on close, and lock `body.style.overflow` while open | `src/components/organisms/ProjectModal.jsx` | Low | Open modal via keyboard, Tab/Shift+Tab cycles inside modal, press `Escape`, verify focus returns to triggering card button | `git checkout -- src/components/organisms/ProjectModal.jsx` |
 
 ---
 
