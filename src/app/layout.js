@@ -18,15 +18,49 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://neeraj.inovates.workers.dev"),
   title: "NEERAJ YADAV | Full-Stack Developer",
   description:
     "Neeraj Yadav — Full-Stack Developer portfolio featuring web applications, UI/UX engineering, and open-source projects.",
+  alternates: {
+    canonical: "./",
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     title: "NEERAJ YADAV | Full-Stack Developer",
     description:
       "Full-Stack Developer portfolio featuring React, Node.js, TypeScript, and web engineering projects.",
+    url: "./",
+    siteName: "NEERAJ YADAV",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Neeraj Yadav, Full-Stack Developer portfolio",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "NEERAJ YADAV | Full-Stack Developer",
+    description:
+      "Full-Stack Developer portfolio featuring React, Node.js, TypeScript, and web engineering projects.",
+    images: ["/og-image.jpg"],
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Neeraj Yadav",
+  url: "https://neeraj.inovates.workers.dev",
+  jobTitle: "Full-Stack Developer",
+  sameAs: ["https://github.com/ydv129"],
 };
 
 export default function RootLayout({ children }) {
@@ -43,6 +77,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="dark font-body antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <MotionRoot>{children}</MotionRoot>
       </body>
     </html>

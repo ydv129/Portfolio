@@ -49,19 +49,19 @@
 
 ---
 
-## Batch 2 — P1 SEO Fixes
+## Batch 2 — P1 SEO Fixes *(Implemented)*
 
 ### 2.1 OG Image & JSON-LD Verification
 
-- **Existing asset check**: `public/img/home/home.jpg` is **900×900** JPEG (`109,324` bytes), a square portrait photo of Neeraj Yadav (`src/app/about/page.jsx`). It is **not** a `1200×630` branded banner, so it can be used immediately as a valid square `og:image` (`width: 900, height: 900`) paired with existing `twitter: { card: "summary" }`, OR replaced later if a `1200×630` banner is created.
-- **JSON-LD verified facts only**: `@type: "Person"`, `name: "NEERAJ YADAV"`, `jobTitle: "Full-Stack Developer"`, `url: "https://neeraj.inovates.workers.dev"`, `sameAs: ["https://github.com/ydv129"]`, `homeLocation: { "@type": "Place", "name": "India" }` (from `src/constants/profile.js`).
+- **OG Image**: `public/og-image.jpg` (`1200×630` landscape banner) added to `openGraph.images` and `twitter.images` in `src/app/layout.js`.
+- **JSON-LD verified facts only**: `@type: "Person"`, `name: "Neeraj Yadav"`, `url: "https://neeraj.inovates.workers.dev"`, `jobTitle: "Full-Stack Developer"`, `sameAs: ["https://github.com/ydv129"]`.
 
 ### 2.2 Batch 2 Execution Table
 
 | Issue | Evidence | Exact change | Allowed files | Risk | Test method | Rollback |
 | --- | --- | --- | --- | --- | --- | --- |
 | Missing `/sitemap.xml` (live `404`) and `Sitemap:` in `robots.txt` | Live `/sitemap.xml` HTTP `404`; `public/robots.txt` | Add Next.js App Router `src/app/sitemap.js` (`export const dynamic = "force-static"`) listing only real routes (`/`, `/about`, `/service`, `/project`, `/project/app`, `/project/game`); add `Sitemap: https://neeraj.inovates.workers.dev/sitemap.xml` to `public/robots.txt` | `src/app/sitemap.js`, `public/robots.txt` | Low | `npm run build`; verify `out/sitemap.xml` contains all 6 real routes and valid XML | Remove `src/app/sitemap.js`; `git checkout -- public/robots.txt` |
-| Missing `canonical`, `og:url`, `og:image`, `icons`, and JSON-LD schema | `src/app/layout.js#L19-L29`, live HTML check (`False`) | Add `metadataBase`, `alternates: { canonical: "/" }`, `icons: { icon: "/favicon.ico" }`, `openGraph.url`, `openGraph.images` (`/img/home/home.jpg`, `900x900`), and `<script type="application/ld+json">` with verified `Person` schema | `src/app/layout.js` | Low | `npm run build`; inspect `out/index.html` for `rel="canonical"`, `og:image`, `og:url`, and valid JSON-LD | `git checkout -- src/app/layout.js` |
+| Missing `canonical`, `og:url`, `og:image`, `icons`, and JSON-LD schema | `src/app/layout.js#L19-L29`, live HTML check (`False`) | Add `metadataBase`, `alternates: { canonical: "./" }`, `icons: { icon: "/favicon.ico" }`, `openGraph.url: "./"`, `openGraph.images` & `twitter.images` (`/og-image.jpg`, `1200×630`), `twitter.card: "summary_large_image"`, and `<script type="application/ld+json">` with verified `Person` schema | `src/app/layout.js` | Low | `npm run build`; verified `out/index.html` & `out/about.html` resolve self-referencing `canonical` & `og:url`, absolute `og:image`/`twitter:image`, and 1 JSON-LD script tag | `git checkout -- src/app/layout.js` |
 
 ---
 
